@@ -2,12 +2,10 @@
 
 ### A Comparative Deep Learning Study of Perceptron, ANN & CNN
 
-<p align="center">
-  ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
-  ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
-  ![Deep Learning](https://img.shields.io/badge/Deep%20Learning-Neural%20Networks-8A2BE2?style=for-the-badge)
-  ![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
-</p>
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+![Deep Learning](https://img.shields.io/badge/Deep%20Learning-Neural%20Networks-8A2BE2?style=for-the-badge)
+![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 
 **From pixels to predictions — exploring how neural networks learn to recognize handwritten digits.**
 
@@ -52,6 +50,7 @@ The MNIST dataset is a collection of handwritten digit images representing ten c
 | Classification type | Multi-class classification |
 
 **Dataset files used:**
+
 - `mnist_train.csv`
 - `mnist_test.csv`
 
@@ -80,6 +79,7 @@ Digit Prediction (0–9)
 ```
 
 **Implementation details:**
+
 - Flatten layer
 - Dense output layer with 10 neurons
 - Softmax activation
@@ -104,6 +104,7 @@ Digit Prediction
 ```
 
 **Implementation details:**
+
 - Flatten layer
 - Hidden layer with 128 neurons
 - Hidden layer with 64 neurons
@@ -140,6 +141,7 @@ Dense (10) + Softmax
 ```
 
 **Implementation details:**
+
 - Two convolutional layers
 - Two max-pooling layers
 - Dense layer with 128 neurons
@@ -233,7 +235,6 @@ streamlit run app.py
 
 ```bash
 git clone https://github.com/tejuhnk/CNN_Digit_Classification.git
-
 cd CNN_Digit_Classification
 ```
 
@@ -310,7 +311,8 @@ Through this project, I explored:
 
 ## 👨‍💻 Author
 
-**Tejas Kulkarni**  
+**Tejas Kulkarni**
+
 Artificial Intelligence & Data Science
 
 [GitHub Profile](https://github.com/tejuhnk) · [Project Repository](https://github.com/tejuhnk/CNN_Digit_Classification)
