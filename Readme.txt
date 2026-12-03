@@ -1,23 +1,17 @@
 # 🧠 MNIST DigitVision
+
 ### A Comparative Deep Learning Study of Perceptron, ANN & CNN
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white">
-  <img src="https://img.shields.io/badge/TensorFlow-Keras-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white">
-  <img src="https://img.shields.io/badge/Deep%20Learning-Neural%20Networks-8A2BE2?style=for-the-badge">
-  <img src="https://img.shields.io/badge/Streamlit-Interactive%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white">
+  ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
+  ![TensorFlow](https://img.shields.io/badge/TensorFlow-Keras-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)
+  ![Deep Learning](https://img.shields.io/badge/Deep%20Learning-Neural%20Networks-8A2BE2?style=for-the-badge)
+  ![Streamlit](https://img.shields.io/badge/Streamlit-Interactive%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)
 </p>
 
-<p align="center">
-  <b>From pixels to predictions — exploring how neural networks learn to recognize handwritten digits.</b>
-</p>
+**From pixels to predictions — exploring how neural networks learn to recognize handwritten digits.**
 
-<p align="center">
-  <a href="https://github.com/tejuhnk/CNN_Digit_Classification">📂 GitHub Repository</a> &nbsp; • &nbsp;
-  <a href="#-model-architectures">🧠 Architectures</a> &nbsp; • &nbsp;
-  <a href="#-streamlit-application">🚀 Live Application</a> &nbsp; • &nbsp;
-  <a href="#-getting-started">⚙️ Setup</a>
-</p>
+[📂 GitHub Repository](https://github.com/tejuhnk/CNN_Digit_Classification) · [🧠 Architectures](#-model-architectures) · [🚀 Streamlit Application](#-streamlit-application) · [⚙️ Setup](#-getting-started)
 
 ---
 
@@ -85,6 +79,7 @@ A simple baseline model that learns a direct mapping from flattened image pixels
 Digit Prediction (0–9)
 ```
 
+**Implementation details:**
 - Flatten layer
 - Dense output layer with 10 neurons
 - Softmax activation
@@ -108,6 +103,7 @@ Dense (10) + Softmax
 Digit Prediction
 ```
 
+**Implementation details:**
 - Flatten layer
 - Hidden layer with 128 neurons
 - Hidden layer with 64 neurons
@@ -143,6 +139,7 @@ Dense (10) + Softmax
   Digit Prediction
 ```
 
+**Implementation details:**
 - Two convolutional layers
 - Two max-pooling layers
 - Dense layer with 128 neurons
@@ -276,7 +273,7 @@ CNN_Digit_Classification/
 │
 ├── CNN.ipynb              # Model implementation and comparison
 ├── app.py                 # Interactive Streamlit application
-├── Readme.txt             # Project documentation
+├── README.md              # Project documentation
 ├── requirements.txt       # Python dependencies
 ├── .gitignore             # Git ignored files
 │
@@ -318,6 +315,4 @@ Artificial Intelligence & Data Science
 
 [GitHub Profile](https://github.com/tejuhnk) · [Project Repository](https://github.com/tejuhnk/CNN_Digit_Classification)
 
-<p align="center">
-  <i>Exploring Deep Learning, One Digit at a Time.</i>
-</p>
+*Exploring Deep Learning, One Digit at a Time.*
