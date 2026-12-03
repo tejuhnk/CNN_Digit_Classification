@@ -1,50 +1,89 @@
-# 🧠 MNIST Handwritten Digit Classification
-### A Comparative Study of Perceptron, Artificial Neural Networks (ANN), and Convolutional Neural Networks (CNN)
+# 🧠 MNIST DigitVision
+### A Comparative Deep Learning Study of Perceptron, ANN & CNN
 
-Exploring how different neural network architectures learn to recognize handwritten digits using the MNIST dataset.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/TensorFlow-Keras-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white">
+  <img src="https://img.shields.io/badge/Deep%20Learning-Neural%20Networks-8A2BE2?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Streamlit-Interactive%20App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white">
+</p>
 
-## 📌 Project Overview
+<p align="center">
+  <b>From pixels to predictions — exploring how neural networks learn to recognize handwritten digits.</b>
+</p>
 
-Handwritten digit recognition is a classic computer vision problem in which a machine learning model identifies digits from images.
+<p align="center">
+  <a href="https://github.com/tejuhnk/CNN_Digit_Classification">📂 GitHub Repository</a> &nbsp; • &nbsp;
+  <a href="#-model-architectures">🧠 Architectures</a> &nbsp; • &nbsp;
+  <a href="#-streamlit-application">🚀 Live Application</a> &nbsp; • &nbsp;
+  <a href="#-getting-started">⚙️ Setup</a>
+</p>
 
-This project implements and compares three neural network approaches — **Perceptron, ANN, and CNN** — to understand how model architecture affects classification performance on 28 × 28 grayscale digit images.
+---
 
-Rather than training a single model, this project evaluates multiple approaches using test accuracy, training and validation curves, prediction visualizations, and a confusion matrix.
+## 🎯 Project Overview
 
-## ✨ Key Features
+How does a neural network learn to recognize handwritten digits?
 
-- 🧠 Implementation of Perceptron, ANN, and CNN models
-- 🖼️ MNIST handwritten digit image preprocessing
-- ⚙️ Neural network training using TensorFlow/Keras
-- 📊 Training and validation accuracy visualization
-- 📉 Training and validation loss analysis
-- 🔍 Side-by-side prediction comparison across models
-- 🎯 CNN confusion matrix for classification error analysis
-- 📈 Final test accuracy comparison across all three architectures
+**MNIST DigitVision** explores this question through a comparative implementation of three neural network architectures: **Perceptron, Artificial Neural Network (ANN), and Convolutional Neural Network (CNN).**
 
-## 🗂️ Dataset
+Using the MNIST handwritten digit dataset, this project investigates how different architectures learn patterns from 28 × 28 grayscale images and how their learning capabilities affect classification performance.
 
-**Dataset:** MNIST Handwritten Digits
+Instead of relying on a single model, the project trains and evaluates three approaches using accuracy metrics, learning curves, prediction comparisons, and confusion matrix analysis.
 
-The dataset contains grayscale images of handwritten digits from 0 to 9.
+## ✨ Key Highlights
+
+| Feature | Description |
+|---|---|
+| 🧠 Three architectures | Perceptron, ANN and CNN implementations |
+| 🖼️ Image processing | Preprocessing of 28 × 28 grayscale images |
+| ⚙️ Model training | TensorFlow and Keras-based neural networks |
+| 📈 Learning analysis | Training and validation accuracy and loss curves |
+| 🔍 Prediction comparison | Compare predictions across all three models |
+| 🎯 Error analysis | CNN confusion matrix |
+| 📊 Performance evaluation | Test accuracy comparison |
+| 🖥️ Interactive interface | Streamlit application for digit classification |
+
+## 📦 Dataset: MNIST Handwritten Digits
+
+The MNIST dataset is a collection of handwritten digit images representing ten classes, from 0 to 9.
 
 | Property | Description |
 |---|---|
 | Image dimensions | 28 × 28 pixels |
-| Image channels | 1 (grayscale) |
-| Classes | 10 (digits 0–9) |
-| Input features | 784 pixel values per image |
-| Label | Digit represented by the image |
+| Image channels | 1 (Grayscale) |
+| Number of classes | 10 |
+| Input features | 784 pixel values |
+| Pixel range | 0–255 |
+| Classification type | Multi-class classification |
 
-The notebook loads the training and test datasets from `mnist_train.csv` and `mnist_test.csv`.
+**Dataset files used:**
+- `mnist_train.csv`
+- `mnist_test.csv`
 
-Ensure these files are available in the expected working directory before running the notebook. Add their download/source link here if you redistribute or reference an external copy.
+These files must be available in the expected working directory before running the notebook or training the application.
 
 ## 🏗️ Model Architectures
 
-### 1. Perceptron
+This project compares three approaches to handwritten digit recognition.
 
-A simple neural network baseline that flattens the image and directly predicts probabilities for the ten digit classes.
+### 1. Perceptron — Neural Network Baseline
+
+A simple baseline model that learns a direct mapping from flattened image pixels to ten digit classes.
+
+**Architecture**
+
+```text
+28 × 28 Image
+      ↓
+   Flatten
+      ↓
+ Dense (10)
+      ↓
+   Softmax
+      ↓
+Digit Prediction (0–9)
+```
 
 - Flatten layer
 - Dense output layer with 10 neurons
@@ -53,83 +92,170 @@ A simple neural network baseline that flattens the image and directly predicts p
 
 ### 2. Artificial Neural Network (ANN)
 
-A fully connected neural network that learns nonlinear patterns from pixel values.
+A fully connected neural network that learns nonlinear relationships between pixel values through multiple hidden layers.
 
-**Architecture:**
+**Architecture**
 
-`784 → 128 → 64 → 10`
+```text
+Input (784)
+     ↓
+Dense (128) + ReLU
+     ↓
+Dense (64) + ReLU
+     ↓
+Dense (10) + Softmax
+     ↓
+Digit Prediction
+```
 
 - Flatten layer
-- Dense layer with 128 neurons and ReLU activation
-- Dense layer with 64 neurons and ReLU activation
-- Output layer with 10 neurons and Softmax activation
+- Hidden layer with 128 neurons
+- Hidden layer with 64 neurons
+- ReLU activation
+- Softmax output layer
 - Adam optimizer
 
 ### 3. Convolutional Neural Network (CNN)
 
-A CNN that learns spatial patterns and visual features from handwritten digit images through convolution and pooling operations.
+A CNN learns spatial patterns and visual features from image data using convolution and pooling operations.
 
-**Architecture:**
+**Architecture**
 
-`Input → Conv2D(32) → MaxPooling → Conv2D(64) → MaxPooling → Flatten → Dense(128) → Dropout(0.5) → Output(10)`
+```text
+Input (28 × 28 × 1)
+        ↓
+Conv2D (32) + ReLU
+        ↓
+  MaxPooling2D
+        ↓
+Conv2D (64) + ReLU
+        ↓
+  MaxPooling2D
+        ↓
+      Flatten
+        ↓
+Dense (128) + ReLU
+        ↓
+   Dropout (0.5)
+        ↓
+Dense (10) + Softmax
+        ↓
+  Digit Prediction
+```
 
-- Two convolutional layers with ReLU activation
+- Two convolutional layers
 - Two max-pooling layers
-- Flatten layer
 - Dense layer with 128 neurons
-- Dropout regularization with a rate of 0.5
-- Softmax output layer with 10 classes
+- Dropout regularization (0.5)
+- Softmax output for 10 classes
 - Adam optimizer
 
-## ⚙️ Data Preprocessing
+## ⚙️ Data Preprocessing Pipeline
 
-The notebook performs the following preprocessing steps:
+The following preprocessing operations are performed:
 
-1. Separates input pixel values from digit labels.
-2. Converts pixel values to `float32`.
-3. Normalizes pixel intensities from the range 0–255 to 0–1.
-4. Reshapes images into 28 × 28 arrays for the baseline models.
-5. Adds a channel dimension for CNN input.
-6. Converts digit labels into one-hot encoded vectors.
+1. Separate input pixel values and digit labels.
+2. Convert pixel values to `float32`.
+3. Normalize pixel intensities from 0–255 to 0–1.
+4. Reshape images into 28 × 28 arrays.
+5. Add a channel dimension for CNN input.
+6. Convert labels into one-hot encoded vectors.
+
+## 📊 Model Evaluation & Comparison
+
+All three architectures are evaluated to understand their classification performance.
+
+**Evaluation techniques:**
+
+- **Test Accuracy:** Measures correctly classified digits.
+- **Training Accuracy:** Tracks model learning during training.
+- **Validation Accuracy:** Evaluates generalization during training.
+- **Loss Curves:** Compares training and validation loss.
+- **Prediction Comparison:** Examines predictions from all three models.
+- **Confusion Matrix:** Analyzes CNN classification errors.
+
+### Model Performance
+
+| Model | Test Accuracy |
+|---|---:|
+| Perceptron | Add measured result |
+| ANN | Add measured result |
+| CNN | Add measured result |
+
+*Replace the placeholders with your actual notebook results.*
+
+## 🖥️ Streamlit Application
+
+The project also includes an interactive Streamlit interface that brings the three models together.
+
+**Application capabilities:**
+
+- Train all three neural network models.
+- Predict digits using an uploaded image.
+- Test predictions using random samples.
+- Compare predictions across different architectures.
+- Visualize the CNN confusion matrix.
+- Reuse trained models saved in `saved_models/`.
+
+### Run the application
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+**Application workflow:**
+
+1. Place `mnist_train.csv` and `mnist_test.csv` in the project folder.
+2. Launch the Streamlit application.
+3. Select **Train all 3 models** from the sidebar.
+4. Explore the Predict, Compare Models, and Confusion Matrix tabs.
 
 ## 🛠️ Technology Stack
 
-- **Language:** Python
-- **Deep Learning:** TensorFlow / Keras
-- **Data Processing:** NumPy, Pandas
-- **Visualization:** Matplotlib, Seaborn
-- **Machine Learning Utilities:** Scikit-learn
-- **Environment:** Jupyter Notebook
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Deep Learning | TensorFlow, Keras |
+| Data Processing | NumPy, Pandas |
+| Visualization | Matplotlib, Seaborn |
+| Machine Learning Utilities | Scikit-learn |
+| Interactive UI | Streamlit |
+| Development Environment | Jupyter Notebook, VS Code |
 
 ## 🚀 Getting Started
 
 ### Prerequisites
 
-Install Python and Jupyter Notebook, then install the required packages.
+- Python installed
+- Jupyter Notebook
+- Required project dependencies
+- MNIST CSV dataset files
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/mnist-digit-classification.git
-cd mnist-digit-classification
+git clone https://github.com/tejuhnk/CNN_Digit_Classification.git
+
+cd CNN_Digit_Classification
 ```
 
 ### 2. Install dependencies
 
 ```bash
-pip install numpy pandas matplotlib seaborn scikit-learn tensorflow jupyter
+pip install -r requirements.txt
 ```
 
 ### 3. Add the dataset
 
-Place the following CSV files in the directory expected by the notebook:
+Ensure the following files are available in the project directory:
 
 ```text
 mnist_train.csv
 mnist_test.csv
 ```
 
-### 4. Launch Jupyter Notebook
+### 4. Run the Jupyter Notebook
 
 ```bash
 jupyter notebook
@@ -137,77 +263,61 @@ jupyter notebook
 
 Open `CNN.ipynb` and execute the cells in order.
 
-## 🖥️ Streamlit App
-
-An interactive UI (`app.py`) lets you train the three models, predict digits from an uploaded image or a random test sample, and compare the models.
+### 5. Run the Streamlit application
 
 ```bash
-pip install -r requirements.txt
 streamlit run app.py
 ```
-
-1. Place `mnist_train.csv` and `mnist_test.csv` in the project folder.
-2. In the sidebar, click **Train all 3 models** (saved to `saved_models/` for reuse).
-3. Use the **Predict**, **Compare models** and **Confusion matrix** tabs.
-
-## 📊 Model Evaluation
-
-The notebook evaluates the models using:
-
-- **Test Accuracy:** Measures the proportion of correctly classified digits.
-- **Training vs. Validation Curves:** Tracks accuracy and loss across epochs.
-- **Prediction Comparison:** Compares the predicted digits from all three models.
-- **Confusion Matrix:** Visualizes correct predictions and misclassifications for the CNN.
-
-A final bar chart compares the test accuracy of the Perceptron, ANN, and CNN models.
-
-> **Results:** Run the notebook and record the actual test accuracy of each model here. Results depend on the dataset, training configuration, and execution environment.
-
-| Model | Test Accuracy |
-|---|---|
-| Perceptron | Add measured result |
-| ANN | Add measured result |
-| CNN | Add measured result |
 
 ## 📁 Project Structure
 
 ```text
-mnist-digit-classification/
-├── CNN.ipynb
-├── app.py
-├── README.md
-├── requirements.txt
-├── saved_models/
-├── mnist_train.csv
-└── mnist_test.csv
+CNN_Digit_Classification/
+│
+├── CNN.ipynb              # Model implementation and comparison
+├── app.py                 # Interactive Streamlit application
+├── Readme.txt             # Project documentation
+├── requirements.txt       # Python dependencies
+├── .gitignore             # Git ignored files
+│
+├── mnist_train.csv        # Training dataset (required)
+├── mnist_test.csv         # Testing dataset (required)
+│
+└── saved_models/          # Saved trained models (generated)
 ```
 
-The dataset files may be excluded from the repository if they are large or subject to redistribution restrictions. If excluded, document where to obtain them.
+*Dataset files and saved models may be excluded from GitHub. Make sure to provide access to the dataset separately if they are not included.*
 
 ## 🔮 Future Improvements
 
-- Experiment with different CNN architectures and filter sizes.
-- Tune batch size, learning rate, and number of epochs.
-- Add precision, recall, and F1-score comparisons.
-- Evaluate individual misclassified digits.
-- Save the trained model for reuse.
+- Experiment with deeper CNN architectures.
+- Optimize hyperparameters such as learning rate and batch size.
+- Compare precision, recall and F1-score across models.
+- Analyze individual misclassified digit images.
+- Implement model persistence and faster model loading.
+- Explore data augmentation to improve generalization.
 
-## 🎯 Learning Outcomes
+## 🎓 Learning Outcomes
 
 Through this project, I explored:
 
-- The differences between linear classification, fully connected networks, and convolutional neural networks.
-- Image normalization and reshaping for deep learning.
-- The role of convolution, pooling, and dropout.
-- Training and validation performance analysis.
-- Classification evaluation using confusion matrices and test accuracy.
-
-## 👨‍💻 Author
-
-**YOUR NAME**
-
-GitHub: [YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+- Differences between linear classification and deep neural networks.
+- How ANN hidden layers learn nonlinear patterns.
+- How CNNs extract spatial features from image data.
+- Image normalization and reshaping for neural network input.
+- The role of convolution, pooling and dropout.
+- Model training, validation and generalization.
+- Performance evaluation using accuracy and confusion matrices.
 
 ---
 
-*Built as a hands-on deep learning project to explore neural network architectures and computer vision fundamentals.*
+## 👨‍💻 Author
+
+**Tejas Kulkarni**  
+Artificial Intelligence & Data Science
+
+[GitHub Profile](https://github.com/tejuhnk) · [Project Repository](https://github.com/tejuhnk/CNN_Digit_Classification)
+
+<p align="center">
+  <i>Exploring Deep Learning, One Digit at a Time.</i>
+</p>
