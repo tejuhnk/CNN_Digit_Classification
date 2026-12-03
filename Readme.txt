@@ -137,6 +137,19 @@ jupyter notebook
 
 Open `CNN.ipynb` and execute the cells in order.
 
+## 🖥️ Streamlit App
+
+An interactive UI (`app.py`) lets you train the three models, predict digits from an uploaded image or a random test sample, and compare the models.
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+1. Place `mnist_train.csv` and `mnist_test.csv` in the project folder.
+2. In the sidebar, click **Train all 3 models** (saved to `saved_models/` for reuse).
+3. Use the **Predict**, **Compare models** and **Confusion matrix** tabs.
+
 ## 📊 Model Evaluation
 
 The notebook evaluates the models using:
@@ -161,8 +174,10 @@ A final bar chart compares the test accuracy of the Perceptron, ANN, and CNN mod
 ```text
 mnist-digit-classification/
 ├── CNN.ipynb
+├── app.py
 ├── README.md
 ├── requirements.txt
+├── saved_models/
 ├── mnist_train.csv
 └── mnist_test.csv
 ```
@@ -176,7 +191,6 @@ The dataset files may be excluded from the repository if they are large or subje
 - Add precision, recall, and F1-score comparisons.
 - Evaluate individual misclassified digits.
 - Save the trained model for reuse.
-- Build an interactive application for handwritten digit prediction.
 
 ## 🎯 Learning Outcomes
 
